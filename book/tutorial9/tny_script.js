@@ -6,8 +6,8 @@
    Tutorial Case
 
    Countdown Clock
-   Author: Sofiia Tashkyn
-   Date:   11/26/2026
+   Author: 
+   Date:   
 
 */
 
@@ -17,29 +17,28 @@ setInterval("runClock()", 1000);
 
 /* Function to create and run the countdown clock */
 function runClock() {
-   
+
 /* Store the current date and time */
 var currentDay = new Date();
-var dateStr = currentDay.toLocaleDateString("en-US");
-var timeStr = currentDay.toLocaleTimeString("en-US");
+var dateStr = currentDay.toLocaleDateString();
+var timeStr = currentDay.toLocaleTimeString();
 
 /* Display the current date and time */
 document.getElementById("dateNow").innerHTML =
 dateStr + "<br />" + timeStr;
 
 /* Calculate the days until January 1st */
-var newYearn = new Date("January 1, 2021");
+var newYear = new Date("January 1, 2021");
 var nextYear = currentDay.getFullYear() + 1;
 newYear.setFullYear(nextYear);
 var daysLeft = (newYear - currentDay)/(1000*60*60*24);
 
-/*Calculate the hours left in the current day */
+/* Calculate the hours left in the current day */
 var hrsLeft = (daysLeft - Math.floor(daysLeft))*24;
 
 /* Calculate the minutes and seconds left in the current hour */
 var minsLeft = (hrsLeft - Math.floor(hrsLeft))*60;
 var secsLeft = (minsLeft - Math.floor(minsLeft))*60;
-
 
 /* Display the time left until New Year's Eve */
 document.getElementById("days").textContent = Math.floor(daysLeft);
